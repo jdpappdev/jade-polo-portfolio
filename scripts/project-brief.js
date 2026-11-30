@@ -46,7 +46,11 @@
     const primaryLink = primaryUrl
       ? `<a class="button primary" target="_blank" rel="noreferrer" href="${primaryUrl}">${escapeHTML(project.label)}</a>`
       : '';
-    hero.innerHTML = `<div class="wrap detail-grid"><div><p class="eyebrow">${escapeHTML(project.type)}</p><h1>${escapeHTML(project.title)}</h1><p class="lede"><strong>${escapeHTML(project.subtitle)}</strong></p><p>${escapeHTML(project.description)}</p><div class="button-row">${primaryLink}${secondaryLink}</div></div>${image}</div>`;
+    const qrImageUrl = safeURL(project.qrImage);
+    const qrCode = qrImageUrl
+      ? `<figure class="project-brief__qr"><img src="${qrImageUrl}" width="148" height="148" alt="QR code for ${escapeHTML(project.title)}"><figcaption>Scan to open on your phone</figcaption></figure>`
+      : '';
+    hero.innerHTML = `<div class="wrap detail-grid${qrCode ? ' detail-grid--with-qr' : ''}"><div><p class="eyebrow">${escapeHTML(project.type)}</p><h1>${escapeHTML(project.title)}</h1><p class="lede"><strong>${escapeHTML(project.subtitle)}</strong></p><p>${escapeHTML(project.description)}</p><div class="button-row">${primaryLink}${secondaryLink}</div></div>${image}${qrCode}</div>`;
     body.replaceChildren(hero);
 
     const steps = (Array.isArray(project.process) ? project.process : []).map((step) => `<li>${escapeHTML(step)}</li>`).join('');
