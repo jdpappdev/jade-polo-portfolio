@@ -17,7 +17,20 @@ Project briefs open on their respective pages. Practice tracker edits are saved 
 
 ## Local preview
 
-Run `node preview-server.cjs`, then open [the local site](http://127.0.0.1:8080/). Run `node --test tests/*.test.mjs` to check the project brief URL and text handling.
+Run `node preview-server.cjs`, then open [the local site](http://127.0.0.1:8080/). Use Node.js 24 and Google Chrome to run the checks below. If Chrome is missing, install it with `npx playwright install chrome` or point `PORTFOLIO_CHROME_PATH` at an existing Chrome executable.
+
+## Checks before publishing
+
+```sh
+npm ci
+npm test
+npm run test:browser
+npm run test:performance
+```
+
+The browser suite starts its own local preview on port 4173. It checks all seven pages at phone (390 px), portrait tablet (768 px), and desktop (1440 px) widths, then exercises navigation, downloads, the tracker, project media, and contact drafts in fresh browser sessions. The mobile performance suite checks cold first loads with 150 ms latency, 1.6 Mbps download, and 4× CPU slowdown. It reports largest contentful paint, cumulative layout shift, and initial response size against the budgets in [the performance test](tests/mobile-performance.spec.mjs). These are controlled lab checks, and the local preview serves uncompressed files.
+
+GitHub Actions runs these checks on pushes and pull requests. Run them locally or open a pull request in the source repository and wait for CI before syncing the approved changes to the separate publishing repository.
 
 See [the repository guide](REPOSITORY-RELATIONSHIP.md) for the source and publishing setup.
 
